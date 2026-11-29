@@ -1,0 +1,25 @@
+
+{% extends "admin/base.html" %}
+
+{% block title %}Categories — THE DAILY GRID{% endblock %}
+{% block page_heading %}CATEGORIES{% endblock %}
+
+{% block admin_content %}
+<div class="admin-panel">
+    <h3>MANAGE NEWS CATEGORIES</h3>
+
+    <table class="admin-table">
+        <thead>
+            <tr><th>NO.</th><th>CATEGORY</th><th>STATUS</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>01</td><td>GLOBAL</td><td>ACTIVE</td></tr>
+            <tr><td>02</td><td>INDIAN</td><td>ACTIVE</td></tr>
+            <tr><td>03</td><td>EDUCATION & CAREERS</td><td>ACTIVE</td></tr>
+            <tr><td>04</td><td>TECHNOLOGY</td><td>ACTIVE</td></tr>
+            <tr><td>05</td><td>BUSINESS & FINANCE</td><td>ACTIVE</td></tr>
+            <tr><td>06</td><td>SPORTS</td><td>ACTIVE</td></tr>
+        </tbody>
+    </table>
+</div>
+{% endblock %}

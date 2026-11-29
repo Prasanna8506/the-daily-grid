@@ -1,0 +1,22 @@
+
+:root {
+    --paper: #F4F0E8;
+    --ink: #111111;
+    --acid: #D7FF00;
+    --signal: #FF3B30;
+    --electric: #244BFF;
+    --concrete: #D8D4CA;
+    --white: #FFFFFF;
+
+    --font-heading: "Space Grotesk", sans-serif;
+    --font-body: "Inter", sans-serif;
+    --font-mono: "IBM Plex Mono", monospace;
+
+    --border: 2px solid var(--ink);
+    --border-heavy: 3px solid var(--ink);
+
+    --container: 1240px;
+    --header-height: 76px;
+
+    --transition: 0.25s ease;
+}

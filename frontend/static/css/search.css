@@ -1,0 +1,39 @@
+
+.search-page {
+    padding: 65px 0;
+}
+
+.search-page h1 {
+    margin-bottom: 25px;
+}
+
+.search-highlight {
+    background: var(--acid);
+    padding: 2px 8px;
+}
+
+.search-results {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.search-summary {
+    padding: 15px 0;
+    border-block: var(--border);
+    font-family: var(--font-mono);
+    font-size: 12px;
+}
+
+@media (max-width: 800px) {
+    .search-results {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .search-results {
+        grid-template-columns: 1fr;
+    }
+}

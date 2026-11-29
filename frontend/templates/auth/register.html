@@ -1,0 +1,71 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Account — THE DAILY GRID{% endblock %}
+
+{% block content %}
+
+<section class="auth-page">
+
+    <div class="auth-card">
+
+        <span class="eyebrow">JOIN THE COMMUNITY / 002</span>
+
+        <h1>GET INFORMED.</h1>
+
+        <p>
+            Create your account and stay connected
+            with the stories that matter.
+        </p>
+
+        <form action="#" method="POST"
+              onsubmit="event.preventDefault(); alert('Registration will be enabled on Day 2.');">
+
+            <div class="form-group">
+                <label for="name">FULL NAME</label>
+                <input class="form-control"
+                       id="name"
+                       type="text"
+                       placeholder="Your name"
+                       autocomplete="name"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="register-email">EMAIL ADDRESS</label>
+                <input class="form-control"
+                       id="register-email"
+                       type="email"
+                       placeholder="you@example.com"
+                       autocomplete="email"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="register-password">PASSWORD</label>
+                <input class="form-control"
+                       id="register-password"
+                       type="password"
+                       placeholder="Create a password"
+                       autocomplete="new-password"
+                       minlength="8"
+                       required>
+            </div>
+
+            <button type="submit" class="button">
+                CREATE ACCOUNT
+                <i class="bi bi-arrow-right"></i>
+            </button>
+
+        </form>
+
+        <div class="auth-switch">
+            ALREADY REGISTERED?
+            <a href="/login">SIGN IN</a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

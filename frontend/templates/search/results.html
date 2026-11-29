@@ -1,0 +1,106 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ slug|replace('-', ' ')|title }} — THE DAILY GRID{% endblock %}
+
+{% block content %}
+
+<section class="article-page">
+
+    <div class="container">
+
+        <div class="article-header">
+
+            <span class="category-label">EDITORIAL / FEATURED</span>
+
+            <h1>
+                {{ slug|replace('-', ' ')|title }}
+            </h1>
+
+            <p class="article-subtitle">
+                Important developments, informed perspectives
+                and the stories shaping our world.
+            </p>
+
+            <div class="article-author">
+                <div class="profile-avatar">DG</div>
+
+                <div>
+                    <strong>THE DAILY GRID EDITORIAL TEAM</strong>
+                    <div>EDITORIAL DESK · 2026</div>
+                </div>
+            </div>
+
+            <div class="article-meta">
+                <span><i class="bi bi-calendar3"></i> 2026</span>
+                <span><i class="bi bi-clock"></i> 5 MIN READ</span>
+                <span><i class="bi bi-journal-text"></i> NEWS REPORT</span>
+            </div>
+
+        </div>
+
+        <img
+            class="article-cover"
+            src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=1400&auto=format&fit=crop&q=85"
+            alt="Editorial news coverage"
+        >
+
+        <div class="article-body">
+
+            <h2>THE STORY BEHIND THE HEADLINE.</h2>
+
+            <p>
+                News is more than a collection of headlines.
+                It is about understanding the developments,
+                people and decisions that shape our everyday lives.
+            </p>
+
+            <p>
+                This editorial demonstration page illustrates
+                the intended reading experience of THE DAILY GRID.
+                Actual reporting, verified sources and article
+                content will be managed through the publishing
+                system during backend development.
+            </p>
+
+            <h2>WHY THIS MATTERS.</h2>
+
+            <p>
+                Understanding the context behind important events
+                helps readers make informed decisions.
+                We aim to present information clearly,
+                accurately and responsibly.
+            </p>
+
+            <div class="article-share">
+
+                <button class="button"
+                        type="button"
+                        data-share>
+                    <i class="bi bi-share"></i> SHARE ARTICLE
+                </button>
+
+                <button class="bookmark-button"
+                        data-bookmark="{{ slug }}"
+                        aria-label="Bookmark article">
+                    <i class="bi bi-bookmark"></i>
+                </button>
+
+            </div>
+
+            <hr class="divider">
+
+            <h2>MORE STORIES.</h2>
+
+            <a href="/" class="button">
+                BACK TO HOMEPAGE
+                <i class="bi bi-arrow-left"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

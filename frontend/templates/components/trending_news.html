@@ -1,0 +1,33 @@
+
+<section class="section trending-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>TRENDING NOW.</h2>
+            <span class="breaking-badge">MOST READ</span>
+        </div>
+
+        <div class="trending-list">
+
+            {% for article in trending_articles %}
+            <div class="trending-item">
+
+                <span class="trending-number">
+                    {{ "%02d"|format(loop.index) }}
+                </span>
+
+                <h3>
+                    <a href="/article/{{ article.slug }}">
+                        {{ article.title }}
+                    </a>
+                </h3>
+
+                <i class="bi bi-arrow-up-right trending-arrow"></i>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>

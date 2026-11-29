@@ -1,0 +1,47 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Profile — THE DAILY GRID{% endblock %}
+
+{% block content %}
+
+<section class="user-page">
+    <div class="container">
+
+        <span class="eyebrow">READER ACCOUNT</span>
+        <h1>MY <span class="accent-text">PROFILE.</span></h1>
+
+        <div class="user-layout" style="margin-top:35px">
+
+            <aside class="user-sidebar">
+                <div class="profile-avatar">R</div>
+                <h3 style="margin-top:15px">READER</h3>
+
+                <a href="/profile">MY PROFILE</a>
+                <a href="/bookmarks">SAVED STORIES</a>
+                <a href="/login">SIGN OUT</a>
+            </aside>
+
+            <div class="user-content">
+                <h2>ACCOUNT OVERVIEW.</h2>
+
+                <p style="margin-top:15px">
+                    Welcome to your reader dashboard.
+                </p>
+
+                <p style="margin-top:15px">
+                    Your personal account information,
+                    preferences and reading activity
+                    will be connected on Day 2.
+                </p>
+
+                <a href="/bookmarks" class="button" style="margin-top:25px">
+                    VIEW SAVED STORIES →
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,19 @@
+
+{% extends "admin/base.html" %}
+
+{% block title %}Edit Article — THE DAILY GRID{% endblock %}
+{% block page_heading %}EDIT ARTICLE{% endblock %}
+
+{% block admin_content %}
+<div class="admin-panel">
+    <h3>ARTICLE EDITOR</h3>
+    <p style="margin-top:15px">
+        Select an article from the article management page
+        to load its content here. Editing will be connected
+        to the database on Day 2.
+    </p>
+    <a href="/admin/articles" class="button" style="margin-top:20px">
+        BACK TO ARTICLES
+    </a>
+</div>
+{% endblock %}

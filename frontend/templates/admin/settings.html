@@ -1,0 +1,26 @@
+
+{% extends "admin/base.html" %}
+
+{% block title %}Settings — THE DAILY GRID{% endblock %}
+{% block page_heading %}SETTINGS{% endblock %}
+
+{% block admin_content %}
+<div class="admin-panel">
+    <h3>WEBSITE CONFIGURATION</h3>
+
+    <div class="form-group" style="margin-top:20px">
+        <label for="site-name">WEBSITE NAME</label>
+        <input class="form-control" id="site-name" value="THE DAILY GRID">
+    </div>
+
+    <div class="form-group">
+        <label for="site-tagline">TAGLINE</label>
+        <input class="form-control" id="site-tagline" value="NEWS WITHOUT NOISE.">
+    </div>
+
+    <p>
+        Persistent configuration and save functionality
+        will be implemented on Day 2.
+    </p>
+</div>
+{% endblock %}

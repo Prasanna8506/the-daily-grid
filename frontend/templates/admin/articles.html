@@ -1,0 +1,52 @@
+
+{% extends "admin/base.html" %}
+
+{% block title %}Articles — THE DAILY GRID{% endblock %}
+{% block page_heading %}ARTICLES{% endblock %}
+
+{% block admin_content %}
+
+<div class="admin-panel">
+
+    <div class="flex-between">
+        <h3>ARTICLE MANAGEMENT</h3>
+        <a href="/admin/create" class="button">+ NEW ARTICLE</a>
+    </div>
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>ARTICLE</th>
+                <th>CATEGORY</th>
+                <th>STATUS</th>
+                <th>ACTION</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>Sample Global Story</td>
+                <td>GLOBAL</td>
+                <td><span class="admin-status">DRAFT</span></td>
+                <td><a href="/admin/edit">EDIT</a></td>
+            </tr>
+
+            <tr>
+                <td>Sample Technology Story</td>
+                <td>TECHNOLOGY</td>
+                <td><span class="admin-status">PUBLISHED</span></td>
+                <td><a href="/admin/edit">EDIT</a></td>
+            </tr>
+
+            <tr>
+                <td>Sample Sports Story</td>
+                <td>SPORTS</td>
+                <td><span class="admin-status">DRAFT</span></td>
+                <td><a href="/admin/edit">EDIT</a></td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

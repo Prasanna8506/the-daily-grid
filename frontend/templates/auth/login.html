@@ -1,0 +1,58 @@
+
+{% extends "base.html" %}
+
+{% block title %}Sign In — THE DAILY GRID{% endblock %}
+
+{% block content %}
+
+<section class="auth-page">
+
+    <div class="auth-card">
+
+        <span class="eyebrow">READER ACCESS / 001</span>
+
+        <h1>WELCOME BACK.</h1>
+
+        <p>
+            Sign in to your DAILY GRID account.
+        </p>
+
+        <form action="#" method="POST"
+              onsubmit="event.preventDefault(); alert('Authentication will be enabled on Day 2.');">
+
+            <div class="form-group">
+                <label for="email">EMAIL ADDRESS</label>
+                <input class="form-control"
+                       id="email"
+                       type="email"
+                       placeholder="you@example.com"
+                       autocomplete="email"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">PASSWORD</label>
+                <input class="form-control"
+                       id="password"
+                       type="password"
+                       placeholder="Enter your password"
+                       autocomplete="current-password"
+                       required>
+            </div>
+
+            <button type="submit" class="button">
+                SIGN IN <i class="bi bi-arrow-right"></i>
+            </button>
+
+        </form>
+
+        <div class="auth-switch">
+            NEW HERE?
+            <a href="/register">CREATE AN ACCOUNT</a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

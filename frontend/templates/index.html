@@ -1,0 +1,396 @@
+
+{% extends "base.html" %}
+
+{% block title %}THE DAILY GRID — News Without Noise{% endblock %}
+
+{% block content %}
+
+<!-- BREAKING NEWS -->
+
+<section class="breaking-news">
+    <div class="container breaking-inner">
+        <span class="breaking-title">BREAKING NEWS</span>
+        <span class="breaking-text">
+            YOUR DAILY SOURCE FOR GLOBAL NEWS, TECHNOLOGY,
+            BUSINESS, EDUCATION AND SPORTS.
+        </span>
+    </div>
+</section>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="hero-topline">
+            <span>INDEPENDENT JOURNALISM / EST. 2026</span>
+            <span>YOUR WORLD. YOUR NEWS.</span>
+        </div>
+
+        <div class="hero-grid">
+
+            <div class="hero-image-wrap">
+
+                <img
+                    class="hero-image"
+                    src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=1200&auto=format&fit=crop&q=85"
+                    alt="Newspaper and current affairs"
+                >
+
+                <span class="category-label">EDITOR'S PICK</span>
+
+            </div>
+
+            <div class="hero-content">
+
+                <span class="breaking-badge">TOP STORY / 001</span>
+
+                <div class="hero-byline">
+                    THE DAILY GRID — FEATURED COVERAGE
+                </div>
+
+                <h1>
+                    THE WORLD
+                    DOESN'T
+                    WAIT.
+                    <span class="accent-text">NEITHER DO WE.</span>
+                </h1>
+
+                <p>
+                    Get informed about the events shaping our world.
+                    Explore independent perspectives, important
+                    developments and the stories that matter.
+                </p>
+
+                <a href="/category/global" class="button">
+                    EXPLORE THE NEWS
+                    <i class="bi bi-arrow-up-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LATEST NEWS -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">WHAT'S HAPPENING</span>
+                <h2>LATEST <span class="accent-text">NEWS.</span></h2>
+            </div>
+
+            <a href="/category/global">
+                ALL STORIES →
+            </a>
+        </div>
+
+        <div class="news-grid">
+
+            <article class="article-card">
+
+                <img class="article-image"
+                     src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800"
+                     alt="World government and politics"
+                     loading="lazy">
+
+                <div class="article-card-body">
+
+                    <span class="category-label">GLOBAL</span>
+
+                    <h3>
+                        <a href="/article/global-developments">
+                            Global developments reshape the international conversation
+                        </a>
+                    </h3>
+
+                    <p>
+                        An overview of major developments influencing
+                        international affairs and diplomacy.
+                    </p>
+
+                    <div class="article-meta">
+                        <span>WORLD DESK</span>
+                        <span>6 MIN READ</span>
+                    </div>
+
+                    <button class="bookmark-button"
+                            data-bookmark="global-developments"
+                            aria-label="Bookmark story"
+                            aria-pressed="false">
+                        <i class="bi bi-bookmark"></i>
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <article class="article-card">
+
+                <img class="article-image"
+                     src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800"
+                     alt="India monument"
+                     loading="lazy">
+
+                <div class="article-card-body">
+
+                    <span class="category-label">INDIAN</span>
+
+                    <h3>
+                        <a href="/article/india-in-focus">
+                            India in focus: The developments making headlines
+                        </a>
+                    </h3>
+
+                    <p>
+                        Discover the latest national developments
+                        from across the country.
+                    </p>
+
+                    <div class="article-meta">
+                        <span>INDIA DESK</span>
+                        <span>5 MIN READ</span>
+                    </div>
+
+                    <button class="bookmark-button"
+                            data-bookmark="india-in-focus"
+                            aria-label="Bookmark story"
+                            aria-pressed="false">
+                        <i class="bi bi-bookmark"></i>
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <article class="article-card">
+
+                <img class="article-image"
+                     src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800"
+                     alt="Digital technology"
+                     loading="lazy">
+
+                <div class="article-card-body">
+
+                    <span class="category-label">TECHNOLOGY</span>
+
+                    <h3>
+                        <a href="/article/future-of-technology">
+                            The technology shaping tomorrow's digital world
+                        </a>
+                    </h3>
+
+                    <p>
+                        Explore innovations and emerging technologies
+                        transforming our lives.
+                    </p>
+
+                    <div class="article-meta">
+                        <span>TECH DESK</span>
+                        <span>7 MIN READ</span>
+                    </div>
+
+                    <button class="bookmark-button"
+                            data-bookmark="future-of-technology"
+                            aria-label="Bookmark story"
+                            aria-pressed="false">
+                        <i class="bi bi-bookmark"></i>
+                    </button>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TRENDING -->
+
+<section class="section trending-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">THE MOST READ</span>
+                <h2>TRENDING NOW.</h2>
+            </div>
+            <span class="breaking-badge">HOT STORIES</span>
+        </div>
+
+        <div class="trending-list">
+
+            <div class="trending-item">
+                <span class="trending-number">01</span>
+                <h3>
+                    <a href="/category/global">
+                        The global developments everyone is watching
+                    </a>
+                </h3>
+                <i class="bi bi-arrow-up-right trending-arrow"></i>
+            </div>
+
+            <div class="trending-item">
+                <span class="trending-number">02</span>
+                <h3>
+                    <a href="/category/technology">
+                        Artificial intelligence and the future of innovation
+                    </a>
+                </h3>
+                <i class="bi bi-arrow-up-right trending-arrow"></i>
+            </div>
+
+            <div class="trending-item">
+                <span class="trending-number">03</span>
+                <h3>
+                    <a href="/category/education_careers">
+                        Education, examinations and career opportunities
+                    </a>
+                </h3>
+                <i class="bi bi-arrow-up-right trending-arrow"></i>
+            </div>
+
+            <div class="trending-item">
+                <span class="trending-number">04</span>
+                <h3>
+                    <a href="/category/business_finance">
+                        Markets, businesses and the changing economy
+                    </a>
+                </h3>
+                <i class="bi bi-arrow-up-right trending-arrow"></i>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SIX CATEGORY SECTIONS -->
+
+{% for slug, category in categories.items() %}
+
+<section class="category-block">
+
+    <div class="container">
+
+        <div class="category-block-header">
+
+            <div>
+                <span class="eyebrow">EXPLORE CATEGORY / {{ loop.index }}</span>
+                <h2>{{ category.name }}</h2>
+            </div>
+
+            <span class="category-index">
+                0{{ loop.index }}
+            </span>
+
+        </div>
+
+        <div class="grid-2">
+
+            <article class="article-card">
+
+                <div class="article-card-body">
+
+                    <span class="category-label">{{ category.name }}</span>
+
+                    <h3>{{ category.title }}</h3>
+
+                    <p>{{ category.description }}</p>
+
+                    <a href="/category/{{ slug }}" class="button">
+                        EXPLORE CATEGORY
+                        <i class="bi bi-arrow-up-right"></i>
+                    </a>
+
+                </div>
+
+            </article>
+
+            <div class="category-description-panel">
+                <p>
+                    Discover the latest stories, important developments
+                    and carefully curated coverage from our
+                    {{ category.name }} desk.
+                </p>
+
+                <a href="/category/{{ slug }}">
+                    READ THE LATEST →
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endfor %}
+
+
+<!-- NEWSLETTER -->
+
+<section class="newsletter-section">
+
+    <div class="container newsletter-inner">
+
+        <div>
+            <span class="eyebrow">STAY INFORMED / STAY AHEAD</span>
+
+            <h2>
+                NEWS THAT
+                <span>MATTERS.</span>
+            </h2>
+
+            <p>
+                Get the most important stories delivered
+                straight to your inbox.
+            </p>
+        </div>
+
+        <div>
+
+            <form class="newsletter-form" data-newsletter-form>
+
+                <input
+                    type="email"
+                    placeholder="YOUR EMAIL ADDRESS"
+                    aria-label="Your email address"
+                    required
+                >
+
+                <button type="submit">
+                    SUBSCRIBE →
+                </button>
+
+            </form>
+
+            <p class="newsletter-message"
+               aria-live="polite">
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

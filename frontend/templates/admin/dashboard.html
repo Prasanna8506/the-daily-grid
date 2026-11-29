@@ -1,0 +1,90 @@
+
+{% extends "admin/base.html" %}
+
+{% block title %}Dashboard — THE DAILY GRID{% endblock %}
+{% block page_heading %}DASHBOARD{% endblock %}
+
+{% block admin_content %}
+
+<div class="admin-stats">
+
+    <div class="admin-stat">
+        <span>TOTAL ARTICLES</span>
+        <h2>128</h2>
+    </div>
+
+    <div class="admin-stat">
+        <span>TOTAL READERS</span>
+        <h2>2.4K</h2>
+    </div>
+
+    <div class="admin-stat">
+        <span>PAGE VIEWS</span>
+        <h2>18K</h2>
+    </div>
+
+    <div class="admin-stat">
+        <span>DRAFTS</span>
+        <h2>12</h2>
+    </div>
+
+</div>
+
+<div class="admin-panel">
+
+    <h3>WELCOME TO YOUR NEWSROOM.</h3>
+
+    <p style="margin-top:15px">
+        Manage your publication, create new stories
+        and organize editorial content.
+    </p>
+
+    <a href="/admin/create" class="button" style="margin-top:20px">
+        CREATE NEW ARTICLE +
+    </a>
+
+</div>
+
+<div class="admin-panel">
+
+    <h3>EDITORIAL WORKSPACE</h3>
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>SECTION</th>
+                <th>STATUS</th>
+                <th>ACTION</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>Articles</td>
+                <td><span class="admin-status">READY FOR CMS</span></td>
+                <td><a href="/admin/articles">OPEN →</a></td>
+            </tr>
+
+            <tr>
+                <td>Categories</td>
+                <td><span class="admin-status">6 CATEGORIES</span></td>
+                <td><a href="/admin/categories">OPEN →</a></td>
+            </tr>
+
+            <tr>
+                <td>Users</td>
+                <td><span class="admin-status">PENDING</span></td>
+                <td><a href="/admin/users">OPEN →</a></td>
+            </tr>
+
+            <tr>
+                <td>Media</td>
+                <td><span class="admin-status">READY FOR CMS</span></td>
+                <td><a href="/admin/media">OPEN →</a></td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

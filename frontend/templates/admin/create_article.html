@@ -1,0 +1,57 @@
+
+{% extends "admin/base.html" %}
+
+{% block title %}Create Article — THE DAILY GRID{% endblock %}
+{% block page_heading %}CREATE ARTICLE{% endblock %}
+
+{% block admin_content %}
+
+<div class="admin-panel">
+
+    <form onsubmit="event.preventDefault(); alert('Article publishing will be connected on Day 2.');">
+
+        <div class="form-group">
+            <label for="article-title">ARTICLE HEADLINE</label>
+            <input class="form-control" id="article-title" required>
+        </div>
+
+        <div class="form-group">
+            <label for="article-subtitle">SUBHEADLINE</label>
+            <input class="form-control" id="article-subtitle">
+        </div>
+
+        <div class="form-group">
+            <label for="article-category">CATEGORY</label>
+            <select class="form-control" id="article-category" required>
+                <option value="">SELECT CATEGORY</option>
+                <option>GLOBAL</option>
+                <option>INDIAN</option>
+                <option>EDUCATION & CAREERS</option>
+                <option>TECHNOLOGY</option>
+                <option>BUSINESS & FINANCE</option>
+                <option>SPORTS</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="article-image">FEATURED IMAGE URL</label>
+            <input class="form-control" id="article-image" type="url">
+        </div>
+
+        <div class="form-group">
+            <label for="article-content">ARTICLE CONTENT</label>
+            <textarea class="form-control"
+                      id="article-content"
+                      rows="12"
+                      required></textarea>
+        </div>
+
+        <button type="submit" class="button">
+            SAVE ARTICLE →
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,129 @@
+
+.article-card {
+    display: flex;
+    flex-direction: column;
+    border: var(--border);
+    background: var(--paper);
+    min-width: 0;
+    transition: transform var(--transition);
+}
+
+.article-card:hover {
+    transform: translateY(-4px);
+}
+
+.article-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-bottom: var(--border);
+    background: var(--concrete);
+}
+
+.article-card-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    align-items: flex-start;
+}
+
+.category-label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 6px 9px;
+    background: var(--acid);
+    color: var(--ink);
+    margin-bottom: 12px;
+}
+
+.article-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.article-card h3 a:hover {
+    color: var(--electric);
+}
+
+.article-card p {
+    font-size: 13px;
+    color: #5E5A54;
+    margin-bottom: 16px;
+}
+
+.article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    margin-top: auto;
+}
+
+.article-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.breaking-badge {
+    background: var(--signal);
+    color: var(--white);
+    padding: 7px 10px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.bookmark-button {
+    width: 36px;
+    height: 36px;
+    display: inline-grid;
+    place-items: center;
+    border: var(--border);
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.bookmark-button:hover,
+.bookmark-button.active {
+    background: var(--acid);
+}
+
+.form-control {
+    width: 100%;
+    padding: 14px;
+    border: var(--border);
+    border-radius: 0;
+    background: var(--white);
+    color: var(--ink);
+}
+
+.form-control:focus {
+    outline: 3px solid var(--electric);
+    outline-offset: 2px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+    .article-card h3 {
+        font-size: 20px;
+    }
+}

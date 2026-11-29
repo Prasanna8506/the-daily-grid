@@ -1,0 +1,47 @@
+
+{% extends "base.html" %}
+
+{% block title %}Saved Stories — THE DAILY GRID{% endblock %}
+
+{% block content %}
+
+<section class="user-page">
+    <div class="container">
+
+        <span class="eyebrow">YOUR READING COLLECTION</span>
+        <h1>SAVED <span class="accent-text">STORIES.</span></h1>
+
+        <div class="user-layout" style="margin-top:35px">
+
+            <aside class="user-sidebar">
+                <h3>YOUR ACCOUNT</h3>
+                <a href="/profile">MY PROFILE</a>
+                <a href="/bookmarks">SAVED STORIES</a>
+                <a href="/login">SIGN OUT</a>
+            </aside>
+
+            <div class="user-content">
+                <h2>YOUR BOOKMARKS.</h2>
+
+                <p style="margin-top:15px">
+                    Save interesting articles using the bookmark
+                    icon on each story.
+                </p>
+
+                <p style="margin-top:15px">
+                    Browser-based bookmark storage is currently
+                    available. Account synchronization will be
+                    added during backend development.
+                </p>
+
+                <a href="/" class="button" style="margin-top:25px">
+                    EXPLORE NEWS →
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
