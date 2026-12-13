@@ -1,10 +1,12 @@
-
 <section class="section trending-section">
     <div class="container">
 
         <div class="section-heading">
-            <h2>TRENDING NOW.</h2>
-            <span class="breaking-badge">MOST READ</span>
+            <div>
+                <span class="eyebrow">THE MOST READ</span>
+                <h2>TRENDING NOW.</h2>
+            </div>
+            <span class="breaking-badge">HOT STORIES</span>
         </div>
 
         <div class="trending-list">
@@ -17,7 +19,7 @@
                 </span>
 
                 <h3>
-                    <a href="/article/{{ article.slug }}">
+                    <a href="{{ url_for('article', slug=article.slug) }}">
                         {{ article.title }}
                     </a>
                 </h3>
@@ -28,6 +30,5 @@
             {% endfor %}
 
         </div>
-
     </div>
 </section>

@@ -1,9 +1,14 @@
-
+{#- Breaking-news bar. Shows the newest headline (falls back to the site message). -#}
+{% set headline = latest_headline() %}
 <section class="breaking-news">
     <div class="container breaking-inner">
         <span class="breaking-title">BREAKING NEWS</span>
         <span class="breaking-text">
-            {{ breaking_text|default("LATEST DEVELOPMENTS FROM AROUND THE WORLD.") }}
+            {% if headline %}
+            <a href="{{ url_for('article', slug=headline.slug) }}">{{ headline.title|upper }}</a>
+            {% else %}
+            {{ breaking_text|default("YOUR DAILY SOURCE FOR GLOBAL NEWS, TECHNOLOGY, BUSINESS, EDUCATION AND SPORTS.") }}
+            {% endif %}
         </span>
     </div>
 </section>

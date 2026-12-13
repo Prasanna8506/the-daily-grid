@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}RSS Sources | THE DAILY GRID{% endblock %}
+{% block content %}
+<section class="admin-page">
+  <header class="admin-page-header">
+    <p class="eyebrow">SYSTEM OPERATIONS</p>
+    <h1>RSS SOURCES</h1>
+    <p>Manage publishers and monitor automatic news collection.</p>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash-message {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="post" class="admin-form">
+    <h2>ADD A FEED</h2>
+    <label>Feed name<input name="name" required maxlength="160"></label>
+    <label>RSS URL<input name="url" type="url" required></label>
+    <label>Publisher<input name="publisher" required maxlength="160"></label>
+    <label>Category
+      <select name="category" required>
+        {% for slug, item in categories.items() %}
+          <option value="{{ slug }}">{{ item.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit">ADD RSS FEED</button>
+  </form>
+
+  <form method="post" action="{{ url_for('admin_refresh_feeds') }}">
+    <button type="submit">REFRESH ALL ENABLED FEEDS NOW</button>
+  </form>
+
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr><th>FEED</th><th>PUBLISHER</th><th>CATEGORY</th><th>STATUS</th><th>LAST CHECKED</th><th>ERROR</th><th>ACTIONS</th></tr>
+      </thead>
+      <tbody>
+      {% for feed in feeds %}
+        <tr>
+          <td>{{ feed.name }}<br><small>{{ feed.url }}</small></td>
+          <td>{{ feed.publisher }}</td>
+          <td>{{ categories[feed.category].name if feed.category in categories else feed.category }}</td>
+          <td>{{ "ENABLED" if feed.enabled else "DISABLED" }}</td>
+          <td>{{ feed.last_checked.strftime("%Y-%m-%d %H:%M") if feed.last_checked else "Not checked" }}</td>
+          <td>{{ feed.last_error or "—" }}</td>
+          <td>
+            <form method="post" action="{{ url_for('toggle_feed', feed_id=feed.id) }}">
+              <button type="submit">{{ "DISABLE" if feed.enabled else "ENABLE" }}</button>
+            </form>
+            <form method="post" action="{{ url_for('delete_feed', feed_id=feed.id) }}" onsubmit="return confirm('Delete this RSS source?')">
+              <button type="submit">DELETE</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="7">No RSS sources configured.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

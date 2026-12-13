@@ -1,14 +1,15 @@
-
 {% extends "base.html" %}
+{% from "components/pagination.html" import pager %}
 
-{% block title %}{{ category.name }} — THE DAILY GRID{% endblock %}
+{% block title %}{{ category.name }} — {{ site.name }}{% endblock %}
+{% block meta_description %}{{ category.description }}{% endblock %}
 
 {% block content %}
 
 <section class="category-hero">
     <div class="container">
 
-        <span class="eyebrow">THE DAILY GRID / CATEGORY DESK</span>
+        <span class="eyebrow">{{ site.name }} / CATEGORY DESK</span>
 
         <h1>{{ category.name }}</h1>
 
@@ -30,26 +31,30 @@
         <span>INDEPENDENT JOURNALISM / 2026</span>
     </div>
 
+    {% if featured %}
     <div class="category-feature">
 
         <img
-            src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200&auto=format&fit=crop&q=85"
-            alt="{{ category.name }} news coverage"
+            src="{{ featured.cover_image }}"
+            data-original="{{ featured.image_original }}"
+            alt="{{ featured.title }}"
+            referrerpolicy="no-referrer"
         >
 
         <div>
             <span class="category-label">FEATURED STORY</span>
 
-            <h2>{{ category.title }}</h2>
+            <h2>{{ featured.title }}</h2>
 
-            <p>{{ category.description }}</p>
+            {% if featured.summary %}
+            <p>{{ featured.summary|truncate(260, True, '…') }}</p>
+            {% endif %}
 
             <p>
-                Explore important stories, current developments
-                and the latest coverage from this category.
+                {{ featured.publisher }} · {{ featured.published_at|timeago }}
             </p>
 
-            <a href="/article/featured-{{ category.name|lower|replace(' ', '-') }}"
+            <a href="{{ url_for('article', slug=featured.slug) }}"
                class="button">
                 READ FEATURED STORY
                 <i class="bi bi-arrow-up-right"></i>
@@ -57,6 +62,7 @@
         </div>
 
     </div>
+    {% endif %}
 
 </section>
 
@@ -67,6 +73,16 @@
         <span class="eyebrow">FROM OUR EDITORIAL DESK</span>
     </div>
 
+    {% if articles %}
+    <div class="news-grid">
+        {% for article in articles %}
+        {% include "components/article_card.html" %}
+        {% endfor %}
+    </div>
+
+    {{ pager(pagination, 'category', slug=category_slug) }}
+
+    {% elif not featured %}
     <div class="empty-state">
         <h2>MORE STORIES COMING SOON.</h2>
         <p>
@@ -74,6 +90,7 @@
             {{ category.name }} coverage.
         </p>
     </div>
+    {% endif %}
 
 </section>
 

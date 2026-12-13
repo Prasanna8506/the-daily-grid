@@ -1,103 +1,79 @@
-
 {% extends "base.html" %}
+{% from "components/pagination.html" import pager %}
 
-{% block title %}{{ slug|replace('-', ' ')|title }} — THE DAILY GRID{% endblock %}
+{% block title %}{% if mode == 'latest' %}Latest News{% elif query %}Search: {{ query }}{% else %}Search{% endif %} — {{ site.name }}{% endblock %}
 
 {% block content %}
 
-<section class="article-page">
+<section class="search-page">
 
     <div class="container">
 
-        <div class="article-header">
+        {% if mode == 'latest' %}
+        <span class="eyebrow">WHAT'S HAPPENING</span>
+        <h1>LATEST <span class="accent-text">NEWS.</span></h1>
+        {% else %}
+        <span class="eyebrow">SEARCH THE NEWS</span>
+        <h1>SEARCH <span class="accent-text">RESULTS.</span></h1>
 
-            <span class="category-label">EDITORIAL / FEATURED</span>
+        <form action="/search" method="GET" class="newsletter-form search-form" style="max-width:640px">
+            <input type="search"
+                   name="q"
+                   value="{{ query }}"
+                   placeholder="SEARCH THE NEWS..."
+                   aria-label="Search news"
+                   maxlength="100"
+                   required>
+            <button type="submit">SEARCH →</button>
+        </form>
+        {% endif %}
 
-            <h1>
-                {{ slug|replace('-', ' ')|title }}
-            </h1>
+        {% if mode == 'search' and not query %}
 
-            <p class="article-subtitle">
-                Important developments, informed perspectives
-                and the stories shaping our world.
-            </p>
-
-            <div class="article-author">
-                <div class="profile-avatar">DG</div>
-
-                <div>
-                    <strong>THE DAILY GRID EDITORIAL TEAM</strong>
-                    <div>EDITORIAL DESK · 2026</div>
-                </div>
-            </div>
-
-            <div class="article-meta">
-                <span><i class="bi bi-calendar3"></i> 2026</span>
-                <span><i class="bi bi-clock"></i> 5 MIN READ</span>
-                <span><i class="bi bi-journal-text"></i> NEWS REPORT</span>
-            </div>
-
+        <div class="empty-state" style="margin-top:35px">
+            <h2>WHAT ARE YOU LOOKING FOR?</h2>
+            <p>Type a topic, a place or a publisher to search the news.</p>
         </div>
 
-        <img
-            class="article-cover"
-            src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=1400&auto=format&fit=crop&q=85"
-            alt="Editorial news coverage"
-        >
+        {% elif results %}
 
-        <div class="article-body">
-
-            <h2>THE STORY BEHIND THE HEADLINE.</h2>
-
-            <p>
-                News is more than a collection of headlines.
-                It is about understanding the developments,
-                people and decisions that shape our everyday lives.
-            </p>
-
-            <p>
-                This editorial demonstration page illustrates
-                the intended reading experience of THE DAILY GRID.
-                Actual reporting, verified sources and article
-                content will be managed through the publishing
-                system during backend development.
-            </p>
-
-            <h2>WHY THIS MATTERS.</h2>
-
-            <p>
-                Understanding the context behind important events
-                helps readers make informed decisions.
-                We aim to present information clearly,
-                accurately and responsibly.
-            </p>
-
-            <div class="article-share">
-
-                <button class="button"
-                        type="button"
-                        data-share>
-                    <i class="bi bi-share"></i> SHARE ARTICLE
-                </button>
-
-                <button class="bookmark-button"
-                        data-bookmark="{{ slug }}"
-                        aria-label="Bookmark article">
-                    <i class="bi bi-bookmark"></i>
-                </button>
-
-            </div>
-
-            <hr class="divider">
-
-            <h2>MORE STORIES.</h2>
-
-            <a href="/" class="button">
-                BACK TO HOMEPAGE
-                <i class="bi bi-arrow-left"></i>
-            </a>
-
+        <div class="search-summary" style="margin-top:25px">
+            {% if mode == 'search' %}
+            {{ pagination.total }} RESULT{{ 'S' if pagination.total != 1 }} FOR
+            <span class="search-highlight">{{ query }}</span>
+            {% else %}
+            {{ pagination.total }} STORIES
+            {% endif %}
         </div>
+
+        <div class="search-results">
+            {% for article in results %}
+            {% include "components/article_card.html" %}
+            {% endfor %}
+        </div>
+
+        {% if mode == 'search' %}
+        {{ pager(pagination, 'search', q=query) }}
+        {% else %}
+        {{ pager(pagination, 'latest') }}
+        {% endif %}
+
+        {% else %}
+
+        <div class="empty-state" style="margin-top:35px">
+            <h2>NO STORIES FOUND.</h2>
+            <p>
+                {% if mode == 'search' %}
+                We couldn't find anything for <strong>{{ query }}</strong>.
+                Try a different word or browse a category.
+                {% else %}
+                There are no stories yet. Please check back soon.
+                {% endif %}
+            </p>
+            <a href="/" class="button" style="margin-top:20px">BACK TO HOMEPAGE →</a>
+        </div>
+
+        {% endif %}
 
     </div>
 

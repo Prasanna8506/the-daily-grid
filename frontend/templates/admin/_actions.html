@@ -1,0 +1,10 @@
+{#- Small POST button used inside admin tables. -#}
+{% macro post_button(url, label, confirm=None, danger=False) %}
+<form method="POST" action="{{ url }}" class="inline-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}">
+    <button type="submit"
+            class="button button-small{{ ' button-danger' if danger }}"
+            {% if confirm %}data-admin-confirm="{{ confirm }}"{% endif %}>{{ label }}</button>
+</form>
+{% endmacro %}

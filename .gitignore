@@ -12,3 +12,7 @@ env/
 .idea/
 .DS_Store
 Thumbs.db
+frontend/static/uploads/*
+!frontend/static/uploads/.gitkeep
+*.db-wal
+*.db-shm

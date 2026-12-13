@@ -153,3 +153,142 @@
         grid-template-columns: 1fr 1fr;
     }
 }
+
+
+/* ------------------------------------------------------------------
+   Added with the backend: admin tables, filters, media library.
+------------------------------------------------------------------- */
+
+.admin-logo small {
+    display: block;
+    margin-top: 6px;
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+}
+
+.admin-topbar h1 {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+}
+
+.admin-main .flash-stack {
+    padding-top: 0;
+    margin-bottom: 18px;
+}
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-actions > a:not(.button) {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    border-bottom: 2px solid var(--ink);
+}
+
+.admin-actions > a:not(.button):hover {
+    color: var(--electric);
+    border-color: var(--electric);
+}
+
+.inline-form {
+    display: inline;
+    margin: 0;
+}
+
+.button-small {
+    padding: 7px 10px;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.button-danger {
+    background: var(--signal);
+    border-color: var(--ink);
+}
+
+.button-danger:hover {
+    background: var(--ink);
+    color: var(--white);
+}
+
+.admin-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 10px;
+    margin: 20px 0 8px;
+}
+
+.admin-filters .form-control {
+    padding: 11px;
+    font-size: 12px;
+}
+
+.admin-note {
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: #66615B;
+}
+
+.admin-table td small {
+    color: #66615B;
+    word-break: break-all;
+}
+
+.admin-table .admin-status + .admin-status {
+    margin-left: 4px;
+}
+
+.admin-message {
+    border: var(--border);
+    padding: 16px;
+    margin-top: 16px;
+    background: var(--paper);
+}
+
+.admin-message.unread {
+    border-left: 10px solid var(--acid);
+}
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.media-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border: var(--border);
+    padding: 10px;
+    background: var(--white);
+    min-width: 0;
+}
+
+.media-item img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border: var(--border);
+    background: var(--concrete);
+}
+
+.media-item code {
+    font-size: 10px;
+    word-break: break-all;
+}
+
+@media (max-width: 800px) {
+    .admin-filters {
+        grid-template-columns: 1fr;
+    }
+}

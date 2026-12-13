@@ -1,7 +1,6 @@
-
 {% extends "admin/base.html" %}
 
-{% block title %}Categories — THE DAILY GRID{% endblock %}
+{% block title %}Categories{% endblock %}
 {% block page_heading %}CATEGORIES{% endblock %}
 
 {% block admin_content %}
@@ -10,16 +9,30 @@
 
     <table class="admin-table">
         <thead>
-            <tr><th>NO.</th><th>CATEGORY</th><th>STATUS</th></tr>
+            <tr><th>NO.</th><th>CATEGORY</th><th>STORIES</th><th>RSS FEEDS</th><th>STATUS</th><th>ACTION</th></tr>
         </thead>
         <tbody>
-            <tr><td>01</td><td>GLOBAL</td><td>ACTIVE</td></tr>
-            <tr><td>02</td><td>INDIAN</td><td>ACTIVE</td></tr>
-            <tr><td>03</td><td>EDUCATION & CAREERS</td><td>ACTIVE</td></tr>
-            <tr><td>04</td><td>TECHNOLOGY</td><td>ACTIVE</td></tr>
-            <tr><td>05</td><td>BUSINESS & FINANCE</td><td>ACTIVE</td></tr>
-            <tr><td>06</td><td>SPORTS</td><td>ACTIVE</td></tr>
+            {% for slug, item in categories.items() %}
+            <tr>
+                <td>{{ "%02d"|format(loop.index) }}</td>
+                <td>{{ item.name }}</td>
+                <td>{{ story_counts.get(slug, 0) }}</td>
+                <td>{{ feed_counts.get(slug, 0) }}</td>
+                <td><span class="admin-status">ACTIVE</span></td>
+                <td>
+                    <div class="admin-actions">
+                        <a href="/category/{{ slug }}" target="_blank" rel="noopener">VIEW</a>
+                        <a href="{{ url_for('admin_articles', category=slug) }}">ARTICLES</a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
         </tbody>
     </table>
+
+    <p class="admin-note">
+        THE SIX CATEGORIES ARE PART OF THE WEBSITE DESIGN. ADD RSS FEEDS TO A CATEGORY
+        UNDER “RSS SOURCES”.
+    </p>
 </div>
 {% endblock %}

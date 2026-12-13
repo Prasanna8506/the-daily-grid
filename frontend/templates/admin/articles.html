@@ -1,7 +1,8 @@
-
 {% extends "admin/base.html" %}
+{% from "admin/_actions.html" import post_button %}
+{% from "components/pagination.html" import pager %}
 
-{% block title %}Articles — THE DAILY GRID{% endblock %}
+{% block title %}Articles{% endblock %}
 {% block page_heading %}ARTICLES{% endblock %}
 
 {% block admin_content %}
@@ -12,6 +13,30 @@
         <h3>ARTICLE MANAGEMENT</h3>
         <a href="/admin/create" class="button">+ NEW ARTICLE</a>
     </div>
+
+    <form method="GET" class="admin-filters">
+        <input class="form-control" type="search" name="q" value="{{ filters.q }}"
+               placeholder="SEARCH HEADLINES..." aria-label="Search headlines">
+
+        <select class="form-control" name="category" aria-label="Category">
+            <option value="">ALL CATEGORIES</option>
+            {% for slug, item in categories.items() %}
+            <option value="{{ slug }}" {{ 'selected' if filters.category == slug }}>{{ item.name }}</option>
+            {% endfor %}
+        </select>
+
+        <select class="form-control" name="status" aria-label="Status">
+            <option value="">ALL STATUSES</option>
+            <option value="published" {{ 'selected' if filters.status == 'published' }}>PUBLISHED</option>
+            <option value="draft" {{ 'selected' if filters.status == 'draft' }}>HIDDEN / DRAFT</option>
+            <option value="featured" {{ 'selected' if filters.status == 'featured' }}>FEATURED</option>
+            <option value="manual" {{ 'selected' if filters.status == 'manual' }}>WRITTEN IN ADMIN</option>
+        </select>
+
+        <button type="submit" class="button">FILTER</button>
+    </form>
+
+    <p class="admin-note">{{ pagination.total }} ARTICLES</p>
 
     <table class="admin-table">
         <thead>
@@ -24,28 +49,39 @@
         </thead>
 
         <tbody>
+            {% for story in articles %}
             <tr>
-                <td>Sample Global Story</td>
-                <td>GLOBAL</td>
-                <td><span class="admin-status">DRAFT</span></td>
-                <td><a href="/admin/edit">EDIT</a></td>
+                <td>
+                    {{ story.title|truncate(95, True, '…') }}<br>
+                    <small>{{ story.publisher }} · {{ story.published_at|fmt_date }}{% if story.is_manual %} · WRITTEN IN ADMIN{% endif %}</small>
+                </td>
+                <td>{{ story.category_name }}</td>
+                <td>
+                    <span class="admin-status">{{ 'PUBLISHED' if story.is_published else 'HIDDEN' }}</span>
+                    {% if story.is_featured %}<span class="admin-status">FEATURED</span>{% endif %}
+                </td>
+                <td>
+                    <div class="admin-actions">
+                        <a href="{{ url_for('admin_edit_article', article_id=story.id) }}">EDIT</a>
+                        <a href="{{ url_for('article', slug=story.slug) }}" target="_blank" rel="noopener">VIEW</a>
+                        {{ post_button(url_for('admin_article_action', article_id=story.id, action='feature'),
+                                       'UNFEATURE' if story.is_featured else 'FEATURE') }}
+                        {{ post_button(url_for('admin_article_action', article_id=story.id, action='status'),
+                                       'HIDE' if story.is_published else 'PUBLISH') }}
+                        {% if story.is_manual %}
+                        {{ post_button(url_for('admin_article_action', article_id=story.id, action='delete'),
+                                       'DELETE', confirm='Delete this article permanently?', danger=True) }}
+                        {% endif %}
+                    </div>
+                </td>
             </tr>
-
-            <tr>
-                <td>Sample Technology Story</td>
-                <td>TECHNOLOGY</td>
-                <td><span class="admin-status">PUBLISHED</span></td>
-                <td><a href="/admin/edit">EDIT</a></td>
-            </tr>
-
-            <tr>
-                <td>Sample Sports Story</td>
-                <td>SPORTS</td>
-                <td><span class="admin-status">DRAFT</span></td>
-                <td><a href="/admin/edit">EDIT</a></td>
-            </tr>
+            {% else %}
+            <tr><td colspan="4">No articles match your filters.</td></tr>
+            {% endfor %}
         </tbody>
     </table>
+
+    {{ pager(pagination, 'admin_articles', q=filters.q, category=filters.category, status=filters.status) }}
 
 </div>
 

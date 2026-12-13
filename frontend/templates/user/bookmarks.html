@@ -1,7 +1,6 @@
-
 {% extends "base.html" %}
 
-{% block title %}Saved Stories — THE DAILY GRID{% endblock %}
+{% block title %}Saved Stories — {{ site.name }}{% endblock %}
 
 {% block content %}
 
@@ -15,24 +14,52 @@
 
             <aside class="user-sidebar">
                 <h3>YOUR ACCOUNT</h3>
+                {% if current_user.is_authenticated %}
                 <a href="/profile">MY PROFILE</a>
                 <a href="/bookmarks">SAVED STORIES</a>
-                <a href="/login">SIGN OUT</a>
+                <a href="/logout">SIGN OUT</a>
+                {% else %}
+                <a href="/login">SIGN IN</a>
+                <a href="/register">CREATE ACCOUNT</a>
+                <a href="/bookmarks">SAVED STORIES</a>
+                {% endif %}
             </aside>
 
             <div class="user-content">
                 <h2>YOUR BOOKMARKS.</h2>
 
-                <p style="margin-top:15px">
-                    Save interesting articles using the bookmark
-                    icon on each story.
-                </p>
+                {% if current_user.is_authenticated %}
 
-                <p style="margin-top:15px">
-                    Browser-based bookmark storage is currently
-                    available. Account synchronization will be
-                    added during backend development.
-                </p>
+                    {% if articles %}
+                    <div class="grid-2" style="margin-top:25px" data-bookmarks-page>
+                        {% for article in articles %}
+                        {% include "components/article_card.html" %}
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <p style="margin-top:15px;{{ 'display:none' if articles }}" data-bookmarks-empty>
+                        You haven't saved any stories yet. Use the bookmark
+                        icon on any story to save it here.
+                    </p>
+
+                {% else %}
+
+                    <p style="margin-top:15px">
+                        Stories you bookmark are saved in this browser.
+                        <a href="/login"><strong>Sign in</strong></a> to keep them
+                        on your account.
+                    </p>
+
+                    <div class="grid-2" style="margin-top:25px"
+                         data-bookmarks-page data-guest-bookmarks></div>
+
+                    <p style="margin-top:15px;display:none" data-bookmarks-empty>
+                        You haven't saved any stories yet. Use the bookmark
+                        icon on any story to save it here.
+                    </p>
+
+                {% endif %}
 
                 <a href="/" class="button" style="margin-top:25px">
                     EXPLORE NEWS →

@@ -1,7 +1,6 @@
-
 {% extends "base.html" %}
 
-{% block title %}Create Account — THE DAILY GRID{% endblock %}
+{% block title %}Create Account — {{ site.name }}{% endblock %}
 
 {% block content %}
 
@@ -18,16 +17,21 @@
             with the stories that matter.
         </p>
 
-        <form action="#" method="POST"
-              onsubmit="event.preventDefault(); alert('Registration will be enabled on Day 2.');">
+        <form method="POST">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
             <div class="form-group">
                 <label for="name">FULL NAME</label>
                 <input class="form-control"
                        id="name"
+                       name="username"
                        type="text"
+                       value="{{ form.username }}"
                        placeholder="Your name"
                        autocomplete="name"
+                       minlength="2"
+                       maxlength="70"
                        required>
             </div>
 
@@ -35,7 +39,9 @@
                 <label for="register-email">EMAIL ADDRESS</label>
                 <input class="form-control"
                        id="register-email"
+                       name="email"
                        type="email"
+                       value="{{ form.email }}"
                        placeholder="you@example.com"
                        autocomplete="email"
                        required>
@@ -45,10 +51,12 @@
                 <label for="register-password">PASSWORD</label>
                 <input class="form-control"
                        id="register-password"
+                       name="password"
                        type="password"
                        placeholder="Create a password"
                        autocomplete="new-password"
                        minlength="8"
+                       maxlength="128"
                        required>
             </div>
 

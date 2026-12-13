@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="The Daily Grid">
+  <rect width="800" height="500" fill="#D8D4CA"/>
+  <g stroke="#111" stroke-opacity=".08" stroke-width="2">
+    <path d="M0 125H800M0 250H800M0 375H800M200 0V500M400 0V500M600 0V500"/>
+  </g>
+  <rect x="290" y="170" width="220" height="160" fill="#D7FF00" stroke="#111" stroke-width="6"/>
+  <text x="400" y="278" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="84" font-weight="900" fill="#111">DG.</text>
+</svg>

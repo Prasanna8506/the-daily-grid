@@ -1,32 +1,39 @@
-
+{#- Story card. Expects a variable called `article`. -#}
+{% set is_saved = article.slug in bookmarked_slugs %}
 <article class="article-card">
 
     <img class="article-image"
          src="{{ article.image }}"
+         data-original="{{ article.image_original }}"
          alt="{{ article.title }}"
-         loading="lazy">
+         loading="lazy"
+         referrerpolicy="no-referrer">
 
     <div class="article-card-body">
 
-        <span class="category-label">{{ article.category }}</span>
+        <span class="category-label">{{ article.category_name }}</span>
 
         <h3>
-            <a href="/article/{{ article.slug }}">
+            <a href="{{ url_for('article', slug=article.slug) }}">
                 {{ article.title }}
             </a>
         </h3>
 
-        <p>{{ article.description }}</p>
+        {% if article.summary %}
+        <p>{{ article.summary|truncate(150, True, '…') }}</p>
+        {% endif %}
 
         <div class="article-meta">
-            <span>{{ article.author|default("DAILY GRID") }}</span>
-            <span>{{ article.read_time|default("5 MIN READ") }}</span>
+            <span>{{ article.publisher }}</span>
+            <span>{{ article.published_at|timeago }}</span>
         </div>
 
-        <button class="bookmark-button"
+        <button class="bookmark-button{{ ' active' if is_saved }}"
+                type="button"
                 data-bookmark="{{ article.slug }}"
-                aria-label="Bookmark {{ article.title }}">
-            <i class="bi bi-bookmark"></i>
+                aria-label="Bookmark story"
+                aria-pressed="{{ 'true' if is_saved else 'false' }}">
+            <i class="bi {{ 'bi-bookmark-fill' if is_saved else 'bi-bookmark' }}"></i>
         </button>
 
     </div>

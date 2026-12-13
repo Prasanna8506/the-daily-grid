@@ -1,7 +1,7 @@
-
 {% extends "admin/base.html" %}
+{% from "admin/_actions.html" import post_button %}
 
-{% block title %}Dashboard — THE DAILY GRID{% endblock %}
+{% block title %}Dashboard{% endblock %}
 {% block page_heading %}DASHBOARD{% endblock %}
 
 {% block admin_content %}
@@ -10,22 +10,22 @@
 
     <div class="admin-stat">
         <span>TOTAL ARTICLES</span>
-        <h2>128</h2>
+        <h2>{{ stats.total_articles }}</h2>
     </div>
 
     <div class="admin-stat">
         <span>TOTAL READERS</span>
-        <h2>2.4K</h2>
+        <h2>{{ stats.total_readers }}</h2>
     </div>
 
     <div class="admin-stat">
         <span>PAGE VIEWS</span>
-        <h2>18K</h2>
+        <h2>{{ stats.page_views }}</h2>
     </div>
 
     <div class="admin-stat">
         <span>DRAFTS</span>
-        <h2>12</h2>
+        <h2>{{ stats.drafts }}</h2>
     </div>
 
 </div>
@@ -36,12 +36,14 @@
 
     <p style="margin-top:15px">
         Manage your publication, create new stories
-        and organize editorial content.
+        and organize editorial content. RSS stories are collected
+        automatically every few minutes.
     </p>
 
-    <a href="/admin/create" class="button" style="margin-top:20px">
-        CREATE NEW ARTICLE +
-    </a>
+    <div class="admin-actions" style="margin-top:20px">
+        <a href="/admin/create" class="button">CREATE NEW ARTICLE +</a>
+        {{ post_button(url_for('admin_refresh_feeds'), 'REFRESH RSS NOW') }}
+    </div>
 
 </div>
 
@@ -61,27 +63,77 @@
         <tbody>
             <tr>
                 <td>Articles</td>
-                <td><span class="admin-status">READY FOR CMS</span></td>
+                <td><span class="admin-status">{{ stats.total_articles }} STORIES</span></td>
                 <td><a href="/admin/articles">OPEN →</a></td>
             </tr>
 
             <tr>
                 <td>Categories</td>
-                <td><span class="admin-status">6 CATEGORIES</span></td>
+                <td><span class="admin-status">{{ categories|length }} CATEGORIES</span></td>
                 <td><a href="/admin/categories">OPEN →</a></td>
             </tr>
 
             <tr>
+                <td>RSS Sources</td>
+                <td>
+                    <span class="admin-status">
+                        {{ stats.active_feeds }}/{{ stats.total_feeds }} ACTIVE
+                        {% if stats.failed_feeds %}· {{ stats.failed_feeds }} WITH ERRORS{% endif %}
+                    </span>
+                </td>
+                <td><a href="/admin/feeds">OPEN →</a></td>
+            </tr>
+
+            <tr>
                 <td>Users</td>
-                <td><span class="admin-status">PENDING</span></td>
+                <td><span class="admin-status">{{ stats.total_users }} ACCOUNTS</span></td>
                 <td><a href="/admin/users">OPEN →</a></td>
             </tr>
 
             <tr>
+                <td>Messages &amp; subscribers</td>
+                <td>
+                    <span class="admin-status">
+                        {{ stats.unread_messages }} UNREAD · {{ stats.subscribers }} SUBSCRIBERS
+                    </span>
+                </td>
+                <td><a href="/admin/messages">OPEN →</a></td>
+            </tr>
+
+            <tr>
                 <td>Media</td>
-                <td><span class="admin-status">READY FOR CMS</span></td>
+                <td><span class="admin-status">{{ stats.media_files }} IMAGES</span></td>
                 <td><a href="/admin/media">OPEN →</a></td>
             </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<div class="admin-panel">
+
+    <h3>LATEST COLLECTED STORIES</h3>
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>ARTICLE</th>
+                <th>CATEGORY</th>
+                <th>SOURCE</th>
+                <th>COLLECTED</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for story in latest_articles %}
+            <tr>
+                <td><a href="{{ url_for('article', slug=story.slug) }}">{{ story.title|truncate(90, True, '…') }}</a></td>
+                <td>{{ story.category_name }}</td>
+                <td>{{ story.publisher }}</td>
+                <td>{{ story.collected_at|timeago }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4">No stories yet. Use “REFRESH RSS NOW” to collect the news.</td></tr>
+            {% endfor %}
         </tbody>
     </table>
 

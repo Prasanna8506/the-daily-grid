@@ -1,21 +1,13 @@
 
 {% extends "base.html" %}
 
-{% block title %}THE DAILY GRID — News Without Noise{% endblock %}
+{% block title %}{{ site.name }} — {{ site.tagline|title }}{% endblock %}
 
 {% block content %}
 
 <!-- BREAKING NEWS -->
 
-<section class="breaking-news">
-    <div class="container breaking-inner">
-        <span class="breaking-title">BREAKING NEWS</span>
-        <span class="breaking-text">
-            YOUR DAILY SOURCE FOR GLOBAL NEWS, TECHNOLOGY,
-            BUSINESS, EDUCATION AND SPORTS.
-        </span>
-    </div>
-</section>
+{% include "components/breaking_news.html" %}
 
 
 <!-- HERO SECTION -->
@@ -48,7 +40,7 @@
                 <span class="breaking-badge">TOP STORY / 001</span>
 
                 <div class="hero-byline">
-                    THE DAILY GRID — FEATURED COVERAGE
+                    {{ site.name }} — FEATURED COVERAGE
                 </div>
 
                 <h1>
@@ -90,130 +82,26 @@
                 <h2>LATEST <span class="accent-text">NEWS.</span></h2>
             </div>
 
-            <a href="/category/global">
+            <a href="/latest">
                 ALL STORIES →
             </a>
         </div>
 
+        {% if latest_news %}
         <div class="news-grid">
-
-            <article class="article-card">
-
-                <img class="article-image"
-                     src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800"
-                     alt="World government and politics"
-                     loading="lazy">
-
-                <div class="article-card-body">
-
-                    <span class="category-label">GLOBAL</span>
-
-                    <h3>
-                        <a href="/article/global-developments">
-                            Global developments reshape the international conversation
-                        </a>
-                    </h3>
-
-                    <p>
-                        An overview of major developments influencing
-                        international affairs and diplomacy.
-                    </p>
-
-                    <div class="article-meta">
-                        <span>WORLD DESK</span>
-                        <span>6 MIN READ</span>
-                    </div>
-
-                    <button class="bookmark-button"
-                            data-bookmark="global-developments"
-                            aria-label="Bookmark story"
-                            aria-pressed="false">
-                        <i class="bi bi-bookmark"></i>
-                    </button>
-
-                </div>
-
-            </article>
-
-
-            <article class="article-card">
-
-                <img class="article-image"
-                     src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800"
-                     alt="India monument"
-                     loading="lazy">
-
-                <div class="article-card-body">
-
-                    <span class="category-label">INDIAN</span>
-
-                    <h3>
-                        <a href="/article/india-in-focus">
-                            India in focus: The developments making headlines
-                        </a>
-                    </h3>
-
-                    <p>
-                        Discover the latest national developments
-                        from across the country.
-                    </p>
-
-                    <div class="article-meta">
-                        <span>INDIA DESK</span>
-                        <span>5 MIN READ</span>
-                    </div>
-
-                    <button class="bookmark-button"
-                            data-bookmark="india-in-focus"
-                            aria-label="Bookmark story"
-                            aria-pressed="false">
-                        <i class="bi bi-bookmark"></i>
-                    </button>
-
-                </div>
-
-            </article>
-
-
-            <article class="article-card">
-
-                <img class="article-image"
-                     src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800"
-                     alt="Digital technology"
-                     loading="lazy">
-
-                <div class="article-card-body">
-
-                    <span class="category-label">TECHNOLOGY</span>
-
-                    <h3>
-                        <a href="/article/future-of-technology">
-                            The technology shaping tomorrow's digital world
-                        </a>
-                    </h3>
-
-                    <p>
-                        Explore innovations and emerging technologies
-                        transforming our lives.
-                    </p>
-
-                    <div class="article-meta">
-                        <span>TECH DESK</span>
-                        <span>7 MIN READ</span>
-                    </div>
-
-                    <button class="bookmark-button"
-                            data-bookmark="future-of-technology"
-                            aria-label="Bookmark story"
-                            aria-pressed="false">
-                        <i class="bi bi-bookmark"></i>
-                    </button>
-
-                </div>
-
-            </article>
-
+            {% for article in latest_news %}
+            {% include "components/article_card.html" %}
+            {% endfor %}
         </div>
+        {% else %}
+        <div class="empty-state">
+            <h2>NEWS IS ON ITS WAY.</h2>
+            <p>
+                The newsroom is collecting the latest stories.
+                Please check back in a few moments.
+            </p>
+        </div>
+        {% endif %}
 
     </div>
 
@@ -236,45 +124,23 @@
 
         <div class="trending-list">
 
+            {% for article in trending_articles %}
+            <div class="trending-item">
+                <span class="trending-number">{{ "%02d"|format(loop.index) }}</span>
+                <h3>
+                    <a href="{{ url_for('article', slug=article.slug) }}">
+                        {{ article.title }}
+                    </a>
+                </h3>
+                <i class="bi bi-arrow-up-right trending-arrow"></i>
+            </div>
+            {% else %}
             <div class="trending-item">
                 <span class="trending-number">01</span>
-                <h3>
-                    <a href="/category/global">
-                        The global developments everyone is watching
-                    </a>
-                </h3>
+                <h3><a href="/category/global">The global developments everyone is watching</a></h3>
                 <i class="bi bi-arrow-up-right trending-arrow"></i>
             </div>
-
-            <div class="trending-item">
-                <span class="trending-number">02</span>
-                <h3>
-                    <a href="/category/technology">
-                        Artificial intelligence and the future of innovation
-                    </a>
-                </h3>
-                <i class="bi bi-arrow-up-right trending-arrow"></i>
-            </div>
-
-            <div class="trending-item">
-                <span class="trending-number">03</span>
-                <h3>
-                    <a href="/category/education_careers">
-                        Education, examinations and career opportunities
-                    </a>
-                </h3>
-                <i class="bi bi-arrow-up-right trending-arrow"></i>
-            </div>
-
-            <div class="trending-item">
-                <span class="trending-number">04</span>
-                <h3>
-                    <a href="/category/business_finance">
-                        Markets, businesses and the changing economy
-                    </a>
-                </h3>
-                <i class="bi bi-arrow-up-right trending-arrow"></i>
-            </div>
+            {% endfor %}
 
         </div>
 
@@ -338,6 +204,14 @@
             </div>
 
         </div>
+
+        {% if category_news[slug] %}
+        <div class="news-grid category-block-news">
+            {% for article in category_news[slug] %}
+            {% include "components/article_card.html" %}
+            {% endfor %}
+        </div>
+        {% endif %}
 
     </div>
 

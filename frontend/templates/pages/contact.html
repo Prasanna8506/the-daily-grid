@@ -1,7 +1,6 @@
-
 {% extends "base.html" %}
 
-{% block title %}Contact — THE DAILY GRID{% endblock %}
+{% block title %}Contact — {{ site.name }}{% endblock %}
 
 {% block content %}
 <section class="section">
@@ -10,20 +9,25 @@
         <h1>LET'S <span class="accent-text">TALK.</span></h1>
 
         <div class="auth-card" style="margin-top:35px">
-            <form onsubmit="event.preventDefault(); alert('Contact form will be connected on Day 2.');">
+            <form method="POST" action="/contact">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
                 <div class="form-group">
                     <label for="contact-name">YOUR NAME</label>
-                    <input class="form-control" id="contact-name" required>
+                    <input class="form-control" id="contact-name" name="name"
+                           value="{{ form.name }}" maxlength="120" required>
                 </div>
 
                 <div class="form-group">
                     <label for="contact-email">EMAIL</label>
-                    <input class="form-control" id="contact-email" type="email" required>
+                    <input class="form-control" id="contact-email" name="email" type="email"
+                           value="{{ form.email }}" maxlength="255" required>
                 </div>
 
                 <div class="form-group">
                     <label for="contact-message">MESSAGE</label>
-                    <textarea class="form-control" id="contact-message" rows="5" required></textarea>
+                    <textarea class="form-control" id="contact-message" name="message"
+                              rows="5" maxlength="5000" required>{{ form.message }}</textarea>
                 </div>
 
                 <button class="button" type="submit">SEND MESSAGE →</button>

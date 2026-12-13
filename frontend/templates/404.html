@@ -1,7 +1,6 @@
-
 {% extends "base.html" %}
 
-{% block title %}404 — PAGE NOT FOUND{% endblock %}
+{% block title %}{{ error_code|default(404) }} — {{ error_title|default("PAGE NOT FOUND.")|trim('.') }}{% endblock %}
 
 {% block content %}
 
@@ -9,14 +8,14 @@
 
     <div class="auth-card" style="text-align:center">
 
-        <span class="eyebrow">ERROR / 404</span>
+        <span class="eyebrow">ERROR / {{ error_code|default(404) }}</span>
 
-        <h1 style="font-size:100px">404.</h1>
+        <h1 style="font-size:100px">{{ error_code|default(404) }}.</h1>
 
-        <h2>PAGE NOT FOUND.</h2>
+        <h2>{{ error_title|default("PAGE NOT FOUND.") }}</h2>
 
         <p style="margin-top:20px">
-            Looks like this story hasn't made it to our newsroom.
+            {{ error_message|default("Looks like this story hasn't made it to our newsroom.") }}
         </p>
 
         <a href="/" class="button" style="margin-top:25px">

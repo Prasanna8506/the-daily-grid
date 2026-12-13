@@ -15,14 +15,14 @@
         <div class="header-main">
 
             <a href="/" class="brand">
-                <span class="brand-symbol">DG.</span>
+                <span class="brand-symbol">{{ site.initials }}</span>
                 <span class="brand-text">
-                    THE DAILY<br>GRID
+                    {{ site.brand_lines[0] }}{% if site.brand_lines[1] %}<br>{{ site.brand_lines[1] }}{% endif %}
                 </span>
             </a>
 
             <div class="header-tagline">
-                NEWS WITHOUT NOISE.
+                {{ site.tagline }}
             </div>
 
             <div class="header-actions">
@@ -33,9 +33,16 @@
                     <i class="bi bi-search"></i>
                 </button>
 
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('admin_dashboard') if current_user.is_admin else url_for('profile') }}"
+                   class="header-login">
+                    {{ current_user.username|upper|truncate(14, True, '…') }} <i class="bi bi-arrow-up-right"></i>
+                </a>
+                {% else %}
                 <a href="/login" class="header-login">
                     SIGN IN <i class="bi bi-arrow-up-right"></i>
                 </a>
+                {% endif %}
 
                 <button class="menu-toggle"
                         id="menuToggle"

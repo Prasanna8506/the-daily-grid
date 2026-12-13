@@ -1,7 +1,14 @@
-
 {% extends "base.html" %}
 
-{% block title %}{{ slug|replace('-', ' ')|title }} — THE DAILY GRID{% endblock %}
+{% block title %}{{ story.title }} — {{ site.name }}{% endblock %}
+{% block meta_description %}{{ (story.summary or story.title)|truncate(160, True, '…') }}{% endblock %}
+
+{% block extra_head %}
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ story.title }}">
+<meta property="og:description" content="{{ (story.summary or story.title)|truncate(200, True, '…') }}">
+{% if story.image_url %}<meta property="og:image" content="{{ story.cover_image }}">{% endif %}
+{% endblock %}
 
 {% block content %}
 
@@ -11,66 +18,79 @@
 
         <div class="article-header">
 
-            <span class="category-label">EDITORIAL / FEATURED</span>
+            <span class="category-label">{{ story.category_name }}</span>
 
             <h1>
-                {{ slug|replace('-', ' ')|title }}
+                {{ story.title }}
             </h1>
 
+            {% if story.summary %}
             <p class="article-subtitle">
-                Important developments, informed perspectives
-                and the stories shaping our world.
+                {{ story.summary|truncate(300, True, '…') }}
             </p>
+            {% endif %}
 
             <div class="article-author">
-                <div class="profile-avatar">DG</div>
+                <div class="profile-avatar">{{ (story.publisher[:1] or 'D')|upper }}</div>
 
                 <div>
-                    <strong>THE DAILY GRID EDITORIAL TEAM</strong>
-                    <div>EDITORIAL DESK · 2026</div>
+                    <strong>{{ story.publisher|upper }}</strong>
+                    <div>{{ story.category_name }} DESK · {{ story.published_at|fmt_date }}</div>
                 </div>
             </div>
 
             <div class="article-meta">
-                <span><i class="bi bi-calendar3"></i> 2026</span>
-                <span><i class="bi bi-clock"></i> 5 MIN READ</span>
-                <span><i class="bi bi-journal-text"></i> NEWS REPORT</span>
+                <span><i class="bi bi-calendar3"></i> {{ story.published_at|fmt_date }}</span>
+                <span><i class="bi bi-clock"></i> {{ story.published_at|timeago }}</span>
+                <span>
+                    <i class="bi bi-journal-text"></i>
+                    {{ 'EDITORIAL' if story.is_manual else 'VIA ' ~ story.publisher|upper }}
+                </span>
             </div>
 
         </div>
 
+        {% if story.image_url %}
         <img
             class="article-cover"
-            src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=1400&auto=format&fit=crop&q=85"
-            alt="Editorial news coverage"
+            src="{{ story.cover_image }}"
+            data-original="{{ story.image_original }}"
+            alt="{{ story.title }}"
+            referrerpolicy="no-referrer"
         >
+        {% endif %}
 
         <div class="article-body">
 
-            <h2>THE STORY BEHIND THE HEADLINE.</h2>
+            {% if story.is_manual %}
 
-            <p>
-                News is more than a collection of headlines.
-                It is about understanding the developments,
-                people and decisions that shape our everyday lives.
-            </p>
+                {% for paragraph in story.paragraphs %}
+                <p>{{ paragraph }}</p>
+                {% endfor %}
 
-            <p>
-                This editorial demonstration page illustrates
-                the intended reading experience of THE DAILY GRID.
-                Actual reporting, verified sources and article
-                content will be managed through the publishing
-                system during backend development.
-            </p>
+            {% else %}
 
-            <h2>WHY THIS MATTERS.</h2>
+                {% if story.summary and story.summary|length > 300 %}
+                <p>{{ story.summary }}</p>
+                {% endif %}
 
-            <p>
-                Understanding the context behind important events
-                helps readers make informed decisions.
-                We aim to present information clearly,
-                accurately and responsibly.
-            </p>
+                <p>
+                    This story was reported by {{ story.publisher }}.
+                    Continue reading the complete article on the
+                    publisher's website.
+                </p>
+
+                <p>
+                    <a href="{{ story.source_url }}"
+                       class="button"
+                       target="_blank"
+                       rel="noopener noreferrer nofollow">
+                        READ FULL STORY AT {{ story.publisher|upper }}
+                        <i class="bi bi-arrow-up-right"></i>
+                    </a>
+                </p>
+
+            {% endif %}
 
             <div class="article-share">
 
@@ -80,23 +100,43 @@
                     <i class="bi bi-share"></i> SHARE ARTICLE
                 </button>
 
-                <button class="bookmark-button"
-                        data-bookmark="{{ slug }}"
-                        aria-label="Bookmark article">
-                    <i class="bi bi-bookmark"></i>
+                {% set is_saved = story.slug in bookmarked_slugs %}
+                <button class="bookmark-button{{ ' active' if is_saved }}"
+                        type="button"
+                        data-bookmark="{{ story.slug }}"
+                        aria-label="Bookmark article"
+                        aria-pressed="{{ 'true' if is_saved else 'false' }}">
+                    <i class="bi {{ 'bi-bookmark-fill' if is_saved else 'bi-bookmark' }}"></i>
                 </button>
 
             </div>
 
-            <hr class="divider">
+            {% if not story.is_published %}
+            <p><span class="breaking-badge">DRAFT — NOT VISIBLE TO READERS</span></p>
+            {% endif %}
 
+        </div>
+
+        <hr class="divider">
+
+        {% if related_articles %}
+        <div class="section-heading">
             <h2>MORE STORIES.</h2>
+            <a href="/category/{{ story.category }}">MORE FROM {{ story.category_name }} →</a>
+        </div>
 
+        <div class="news-grid">
+            {% for article in related_articles %}
+            {% include "components/article_card.html" %}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div style="margin-top:35px">
             <a href="/" class="button">
                 BACK TO HOMEPAGE
                 <i class="bi bi-arrow-left"></i>
             </a>
-
         </div>
 
     </div>

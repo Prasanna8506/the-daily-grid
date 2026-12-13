@@ -127,3 +127,81 @@
         font-size: 20px;
     }
 }
+
+
+/* ------------------------------------------------------------------
+   Added with the backend: flash messages, pagination, small helpers.
+   They reuse the existing design tokens (borders, mono font, acid).
+------------------------------------------------------------------- */
+
+.flash-stack {
+    padding-top: 22px;
+}
+
+.flash-message {
+    border: var(--border-heavy);
+    background: var(--white);
+    box-shadow: 4px 4px 0 var(--ink);
+    padding: 13px 18px;
+    margin-bottom: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.flash-message.success {
+    background: var(--acid);
+}
+
+.flash-message.error {
+    background: var(--signal);
+    color: var(--white);
+}
+
+.flash-message.info {
+    background: var(--paper);
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 38px;
+}
+
+.pagination a,
+.pagination span {
+    border: var(--border);
+    padding: 10px 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--paper);
+}
+
+.pagination a:hover {
+    background: var(--acid);
+}
+
+.pagination .current {
+    background: var(--ink);
+    color: var(--white);
+}
+
+.pagination .gap {
+    border-color: transparent;
+    background: transparent;
+}
+
+.category-block-news {
+    margin-top: 22px;
+}
+
+.breaking-text a:hover {
+    text-decoration: underline;
+}
+
+.article-body .button {
+    text-decoration: none;
+}

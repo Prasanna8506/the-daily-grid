@@ -1,15 +1,56 @@
-
 {% extends "admin/base.html" %}
+{% from "admin/_actions.html" import post_button %}
 
-{% block title %}Users — THE DAILY GRID{% endblock %}
+{% block title %}Users{% endblock %}
 {% block page_heading %}USERS{% endblock %}
 
 {% block admin_content %}
 <div class="admin-panel">
     <h3>READER MANAGEMENT</h3>
-    <p style="margin-top:15px">
-        Registered reader accounts, roles and account
-        management will appear here after backend integration.
-    </p>
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>NAME</th>
+                <th>EMAIL</th>
+                <th>ROLE</th>
+                <th>JOINED</th>
+                <th>SAVED</th>
+                <th>ACTION</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.username }}{% if user.id == current_user.id %} <small>(YOU)</small>{% endif %}</td>
+                <td>{{ user.email }}</td>
+                <td><span class="admin-status">{{ 'ADMIN' if user.is_admin else 'READER' }}</span></td>
+                <td>{{ user.created_at|fmt_date }}</td>
+                <td>{{ bookmark_counts.get(user.id, 0) }}</td>
+                <td>
+                    {% if user.id != current_user.id %}
+                    <div class="admin-actions">
+                        <form method="POST" action="{{ url_for('admin_user_role', user_id=user.id) }}" class="inline-form">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <input type="hidden" name="role" value="{{ 'reader' if user.is_admin else 'admin' }}">
+                            <button type="submit" class="button button-small"
+                                    data-admin-confirm="{{ 'Remove administrator rights from this user?' if user.is_admin else 'Give this user full administrator rights?' }}">
+                                {{ 'MAKE READER' if user.is_admin else 'MAKE ADMIN' }}
+                            </button>
+                        </form>
+                        <form method="POST" action="{{ url_for('admin_user_delete', user_id=user.id) }}" class="inline-form">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="button button-small button-danger"
+                                    data-admin-confirm="Delete this user and their saved stories?">DELETE</button>
+                        </form>
+                    </div>
+                    {% else %}—{% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6">No users yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
 </div>
 {% endblock %}

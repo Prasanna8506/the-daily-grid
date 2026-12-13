@@ -1,0 +1,65 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Messages{% endblock %}
+{% block page_heading %}MESSAGES{% endblock %}
+
+{% block admin_content %}
+
+<div class="admin-panel">
+    <h3>CONTACT MESSAGES</h3>
+
+    {% for item in messages %}
+    <div class="admin-message{{ ' unread' if not item.is_read }}">
+        <div class="flex-between">
+            <strong>{{ item.name }}
+                · <a href="mailto:{{ item.email }}">{{ item.email }}</a></strong>
+            <span class="admin-status">{{ item.created_at|timeago }}{{ '' if item.is_read else ' · NEW' }}</span>
+        </div>
+
+        <p style="margin:12px 0;white-space:pre-line">{{ item.message }}</p>
+
+        <div class="admin-actions">
+            <form method="POST" action="{{ url_for('admin_message_action', message_id=item.id, action='read') }}" class="inline-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="button button-small">{{ 'MARK UNREAD' if item.is_read else 'MARK READ' }}</button>
+            </form>
+            <form method="POST" action="{{ url_for('admin_message_action', message_id=item.id, action='delete') }}" class="inline-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="button button-small button-danger"
+                        data-admin-confirm="Delete this message?">DELETE</button>
+            </form>
+        </div>
+    </div>
+    {% else %}
+    <p style="margin-top:15px">No messages yet. Messages sent from the Contact page appear here.</p>
+    {% endfor %}
+</div>
+
+<div class="admin-panel">
+    <h3>NEWSLETTER SUBSCRIBERS ({{ subscribers|length }})</h3>
+
+    <table class="admin-table">
+        <thead>
+            <tr><th>EMAIL</th><th>SUBSCRIBED</th><th>ACTION</th></tr>
+        </thead>
+        <tbody>
+            {% for item in subscribers %}
+            <tr>
+                <td>{{ item.email }}</td>
+                <td>{{ item.created_at|fmt_date }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('admin_subscriber_delete', subscriber_id=item.id) }}" class="inline-form">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="button button-small button-danger"
+                                data-admin-confirm="Remove this subscriber?">REMOVE</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3">No subscribers yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

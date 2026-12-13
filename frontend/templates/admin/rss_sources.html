@@ -1,0 +1,92 @@
+{% extends "admin/base.html" %}
+{% from "admin/_actions.html" import post_button %}
+
+{% block title %}RSS Sources{% endblock %}
+{% block page_heading %}RSS SOURCES{% endblock %}
+
+{% block admin_content %}
+
+<div class="admin-panel">
+    <h3>ADD A FEED</h3>
+
+    <form method="POST" action="{{ url_for('admin_feeds') }}" style="margin-top:20px">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="form-group">
+            <label for="feed-name">FEED NAME</label>
+            <input class="form-control" id="feed-name" name="name" required maxlength="160">
+        </div>
+
+        <div class="form-group">
+            <label for="feed-url">RSS URL</label>
+            <input class="form-control" id="feed-url" name="url" type="url" required maxlength="1000"
+                   placeholder="https://example.com/rss.xml">
+        </div>
+
+        <div class="form-group">
+            <label for="feed-publisher">PUBLISHER</label>
+            <input class="form-control" id="feed-publisher" name="publisher" required maxlength="160">
+        </div>
+
+        <div class="form-group">
+            <label for="feed-category">CATEGORY</label>
+            <select class="form-control" id="feed-category" name="category" required>
+                {% for slug, item in categories.items() %}
+                <option value="{{ slug }}">{{ item.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="button">ADD RSS FEED →</button>
+    </form>
+</div>
+
+<div class="admin-panel">
+    <div class="flex-between">
+        <h3>COLLECTION</h3>
+        {{ post_button(url_for('admin_refresh_feeds'), 'REFRESH ALL ENABLED FEEDS NOW') }}
+    </div>
+    <p class="admin-note">FEEDS ARE ALSO COLLECTED AUTOMATICALLY EVERY {{ config.RSS_REFRESH_MINUTES }} MINUTES.</p>
+</div>
+
+<div class="admin-panel">
+    <h3>CONFIGURED FEEDS</h3>
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>FEED</th><th>PUBLISHER</th><th>CATEGORY</th><th>STATUS</th>
+                <th>LAST CHECKED</th><th>ERROR</th><th>ACTIONS</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for feed in feeds %}
+            <tr>
+                <td>{{ feed.name }}<br><small>{{ feed.url }}</small></td>
+                <td>{{ feed.publisher }}</td>
+                <td>{{ categories[feed.category].name if feed.category in categories else feed.category }}</td>
+                <td><span class="admin-status">{{ "ENABLED" if feed.enabled else "DISABLED" }}</span></td>
+                <td>{{ feed.last_checked.strftime("%Y-%m-%d %H:%M") + " UTC" if feed.last_checked else "Not checked" }}</td>
+                <td>{{ feed.last_error or "—" }}</td>
+                <td>
+                    <div class="admin-actions">
+                        <form method="POST" action="{{ url_for('toggle_feed', feed_id=feed.id) }}" class="inline-form">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="button button-small">{{ "DISABLE" if feed.enabled else "ENABLE" }}</button>
+                        </form>
+                        <form method="POST" action="{{ url_for('delete_feed', feed_id=feed.id) }}" class="inline-form">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="button button-small button-danger"
+                                    data-admin-confirm="Delete this RSS source?">DELETE</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="7">No RSS sources configured.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,88 @@
+{#- Shared by create_article.html and edit_article.html -#}
+{% set manual = article is none or article.is_manual %}
+
+<form method="POST">
+
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="form-group">
+        <label for="article-title">ARTICLE HEADLINE</label>
+        <input class="form-control" id="article-title" name="title"
+               value="{{ form.title }}" maxlength="500" required>
+    </div>
+
+    <div class="form-group">
+        <label for="article-subtitle">SUBHEADLINE</label>
+        <input class="form-control" id="article-subtitle" name="subtitle"
+               value="{{ form.subtitle }}" maxlength="1800">
+    </div>
+
+    <div class="form-group">
+        <label for="article-category">CATEGORY</label>
+        <select class="form-control" id="article-category" name="category" required>
+            <option value="">SELECT CATEGORY</option>
+            {% for slug, item in categories.items() %}
+            <option value="{{ slug }}" {{ 'selected' if form.category == slug }}>{{ item.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    {% if manual %}
+    <div class="form-group">
+        <label for="article-author">AUTHOR / BYLINE</label>
+        <input class="form-control" id="article-author" name="author"
+               value="{{ form.author }}" maxlength="160"
+               placeholder="{{ site.name }}">
+    </div>
+    {% endif %}
+
+    <div class="form-group">
+        <label for="article-image">FEATURED IMAGE URL</label>
+        <input class="form-control" id="article-image" name="image_url" type="text"
+               value="{{ form.image_url }}" maxlength="2000"
+               placeholder="https://… or /static/uploads/… (see Media)">
+    </div>
+
+    {% if manual %}
+    <div class="form-group">
+        <label for="article-content">ARTICLE CONTENT</label>
+        <textarea class="form-control"
+                  id="article-content"
+                  name="content"
+                  rows="12"
+                  required>{{ form.content }}</textarea>
+        <small class="admin-note">Separate paragraphs with a blank line.</small>
+    </div>
+    {% else %}
+    <p class="admin-note">
+        THIS STORY WAS COLLECTED FROM {{ article.publisher|upper }} BY RSS. ITS TEXT BELONGS TO THE PUBLISHER;
+        YOU CAN CHANGE ITS HEADLINE, SUMMARY, CATEGORY, IMAGE AND VISIBILITY. YOUR CHANGES ARE KEPT
+        WHEN THE FEED REFRESHES.
+    </p>
+    {% endif %}
+
+    <div class="form-group">
+        <label for="article-status">STATUS</label>
+        <select class="form-control" id="article-status" name="status">
+            <option value="published" {{ 'selected' if form.status != 'draft' }}>PUBLISHED</option>
+            <option value="draft" {{ 'selected' if form.status == 'draft' }}>DRAFT / HIDDEN</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>
+            <input type="checkbox" name="is_featured" {{ 'checked' if form.is_featured }}>
+            FEATURED STORY
+        </label>
+    </div>
+
+    <div class="admin-actions">
+        <button type="submit" class="button">SAVE ARTICLE →</button>
+        <a href="/admin/articles" class="button button-light">CANCEL</a>
+        {% if article %}
+        <a href="{{ url_for('article', slug=article.slug) }}" class="button button-light"
+           target="_blank" rel="noopener">VIEW ON SITE</a>
+        {% endif %}
+    </div>
+
+</form>

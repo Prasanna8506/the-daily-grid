@@ -1,18 +1,48 @@
-
 {% extends "admin/base.html" %}
 
-{% block title %}Media Library — THE DAILY GRID{% endblock %}
+{% block title %}Media Library{% endblock %}
 {% block page_heading %}MEDIA LIBRARY{% endblock %}
 
 {% block admin_content %}
 <div class="admin-panel">
     <h3>IMAGE MANAGEMENT</h3>
-    <p style="margin-top:15px">
-        Uploaded article images, author photographs
-        and media files will be managed here.
-    </p>
-    <p style="margin-top:10px">
-        Upload functionality will be implemented on Day 2.
-    </p>
+
+    <form method="POST" enctype="multipart/form-data" style="margin-top:20px">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="form-group">
+            <label for="media-file">UPLOAD AN IMAGE (PNG, JPG, GIF OR WEBP — MAX 5 MB)</label>
+            <input class="form-control" id="media-file" name="image" type="file"
+                   accept="image/png,image/jpeg,image/gif,image/webp" required>
+        </div>
+
+        <button type="submit" class="button">UPLOAD IMAGE →</button>
+    </form>
+</div>
+
+<div class="admin-panel">
+    <h3>UPLOADED IMAGES ({{ files|length }})</h3>
+
+    {% if files %}
+    <div class="media-grid">
+        {% for file in files %}
+        <div class="media-item">
+            <img src="{{ file.url }}" alt="" loading="lazy">
+            <code>{{ file.url }}</code>
+            <small>{{ file.size_kb }} KB · {{ file.uploaded|timeago }}</small>
+            <div class="admin-actions">
+                <button type="button" class="button button-small" data-copy="{{ file.url }}">COPY URL</button>
+                <form method="POST" action="{{ url_for('admin_media_delete', name=file.name) }}" class="inline-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="button button-small button-danger"
+                            data-admin-confirm="Delete this image?">DELETE</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p style="margin-top:15px">No images uploaded yet.</p>
+    {% endif %}
 </div>
 {% endblock %}

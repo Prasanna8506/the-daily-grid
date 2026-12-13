@@ -36,3 +36,38 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 });
+
+
+/* Broken or blocked remote images: try the original URL, then the site placeholder. */
+(function () {
+    const PLACEHOLDER = "/static/img/placeholder.svg";
+
+    function recover(img) {
+        if (!img || img.dataset.recovered === "done") return;
+
+        const original = img.dataset.original;
+
+        if (original && img.dataset.recovered !== "original" && img.src !== original) {
+            img.dataset.recovered = "original";
+            img.src = original;
+            return;
+        }
+
+        img.dataset.recovered = "done";
+        img.src = PLACEHOLDER;
+    }
+
+    document.addEventListener("error", event => {
+        if (event.target && event.target.tagName === "IMG" && event.target.hasAttribute("data-original")) {
+            recover(event.target);
+        }
+    }, true);
+
+    document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll("img[data-original]").forEach(img => {
+            if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) {
+                recover(img);
+            }
+        });
+    });
+})();

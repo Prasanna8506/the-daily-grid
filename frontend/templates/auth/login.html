@@ -1,7 +1,6 @@
-
 {% extends "base.html" %}
 
-{% block title %}Sign In — THE DAILY GRID{% endblock %}
+{% block title %}Sign In — {{ site.name }}{% endblock %}
 
 {% block content %}
 
@@ -14,17 +13,20 @@
         <h1>WELCOME BACK.</h1>
 
         <p>
-            Sign in to your DAILY GRID account.
+            Sign in to your {{ site.name }} account.
         </p>
 
-        <form action="#" method="POST"
-              onsubmit="event.preventDefault(); alert('Authentication will be enabled on Day 2.');">
+        <form method="POST">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
             <div class="form-group">
                 <label for="email">EMAIL ADDRESS</label>
                 <input class="form-control"
                        id="email"
+                       name="email"
                        type="email"
+                       value="{{ form.email }}"
                        placeholder="you@example.com"
                        autocomplete="email"
                        required>
@@ -34,6 +36,7 @@
                 <label for="password">PASSWORD</label>
                 <input class="form-control"
                        id="password"
+                       name="password"
                        type="password"
                        placeholder="Enter your password"
                        autocomplete="current-password"

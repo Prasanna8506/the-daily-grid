@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,77 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-          content="Independent news, sharp perspectives and stories that matter.">
+          content="{% block meta_description %}Independent news, sharp perspectives and stories that matter.{% endblock %}">
 
     <meta name="theme-color" content="#F4F0E8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{% block title %}THE DAILY GRID — News Without Noise{% endblock %}</title>
+    <title>{% block title %}{{ site.name }} — {{ site.tagline|title }}{% endblock %}</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-          rel="stylesheet">
-
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/variables.css') }}">
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/reset.css') }}">
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/typography.css') }}">
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/global.css') }}">
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/layout.css') }}">
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/components.css') }}">
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/navbar.css') }}">
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/footer.css') }}">
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/homepage.css') }}">
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/article.css') }}">
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/category.css') }}">
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/search.css') }}">
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/auth.css') }}">
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/user.css') }}">
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/admin.css') }}">
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/responsive.css') }}">
+    {% include "components/head_assets.html" %}
 
     {% block extra_head %}{% endblock %}
 </head>
 
-<body>
+<body data-auth="{{ 'true' if current_user.is_authenticated else 'false' }}">
 
     {% include "components/navbar.html" %}
 
     <main id="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="container flash-stack" role="status" aria-live="polite">
+            {% for category, message in messages %}
+            <div class="flash-message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
         {% block content %}{% endblock %}
     </main>
 

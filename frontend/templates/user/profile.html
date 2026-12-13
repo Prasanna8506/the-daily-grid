@@ -1,7 +1,6 @@
-
 {% extends "base.html" %}
 
-{% block title %}My Profile — THE DAILY GRID{% endblock %}
+{% block title %}My Profile — {{ site.name }}{% endblock %}
 
 {% block content %}
 
@@ -14,30 +13,80 @@
         <div class="user-layout" style="margin-top:35px">
 
             <aside class="user-sidebar">
-                <div class="profile-avatar">R</div>
-                <h3 style="margin-top:15px">READER</h3>
+                <div class="profile-avatar">{{ user.username[:1]|upper }}</div>
+                <h3 style="margin-top:15px">{{ user.username|upper }}</h3>
 
                 <a href="/profile">MY PROFILE</a>
                 <a href="/bookmarks">SAVED STORIES</a>
-                <a href="/login">SIGN OUT</a>
+                {% if user.is_admin %}
+                <a href="/admin">ADMIN PANEL</a>
+                {% endif %}
+                <a href="/logout">SIGN OUT</a>
             </aside>
 
             <div class="user-content">
                 <h2>ACCOUNT OVERVIEW.</h2>
 
                 <p style="margin-top:15px">
-                    Welcome to your reader dashboard.
+                    <strong>NAME:</strong> {{ user.username }}
                 </p>
-
-                <p style="margin-top:15px">
-                    Your personal account information,
-                    preferences and reading activity
-                    will be connected on Day 2.
+                <p style="margin-top:8px">
+                    <strong>EMAIL:</strong> {{ user.email }}
+                </p>
+                <p style="margin-top:8px">
+                    <strong>ACCOUNT TYPE:</strong> {{ 'ADMINISTRATOR' if user.is_admin else 'READER' }}
+                </p>
+                <p style="margin-top:8px">
+                    <strong>MEMBER SINCE:</strong> {{ user.created_at|fmt_date }}
+                </p>
+                <p style="margin-top:8px">
+                    <strong>SAVED STORIES:</strong> {{ bookmark_count }}
                 </p>
 
                 <a href="/bookmarks" class="button" style="margin-top:25px">
                     VIEW SAVED STORIES →
                 </a>
+
+                <hr class="divider" style="margin-top:35px">
+
+                <h3>CHANGE YOUR NAME.</h3>
+
+                <form method="POST" style="margin-top:18px;max-width:460px">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="action" value="update_name">
+
+                    <div class="form-group">
+                        <label for="profile-name">FULL NAME</label>
+                        <input class="form-control" id="profile-name" name="username"
+                               value="{{ user.username }}" minlength="2" maxlength="70" required>
+                    </div>
+
+                    <button type="submit" class="button">SAVE NAME →</button>
+                </form>
+
+                <hr class="divider" style="margin-top:35px">
+
+                <h3>CHANGE YOUR PASSWORD.</h3>
+
+                <form method="POST" style="margin-top:18px;max-width:460px">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="action" value="change_password">
+
+                    <div class="form-group">
+                        <label for="current-password">CURRENT PASSWORD</label>
+                        <input class="form-control" id="current-password" name="current_password"
+                               type="password" autocomplete="current-password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="new-password">NEW PASSWORD</label>
+                        <input class="form-control" id="new-password" name="new_password"
+                               type="password" autocomplete="new-password"
+                               minlength="8" maxlength="128" required>
+                    </div>
+
+                    <button type="submit" class="button">UPDATE PASSWORD →</button>
+                </form>
             </div>
 
         </div>
